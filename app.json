@@ -1,25 +1,25 @@
 {
   "expo": {
-    "name": "Dopamine Window",
+    "name": "DopaWin",
     "owner": "redmanna",
-    "slug": "adhd",
+    "slug": "dopawin",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "adhd",
+    "scheme": "dopawin",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
       "buildNumber": "1",
-      "bundleIdentifier": "com.designer.focuswindow",
+      "bundleIdentifier": "com.redmanna.dopawin",
       "infoPlist": {
         "NSMotionUsageDescription": "This app uses your motion data to accurately detect activity patterns and suggest personalized focus windows locally on your device."
       }
     },
     "android": {
       "versionCode": 1,
-      "package": "com.designer.focuswindow",
+      "package": "com.redmanna.dopawin",
       "permissions": ["ACTIVITY_RECOGNITION", "com.android.vending.BILLING"],
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",

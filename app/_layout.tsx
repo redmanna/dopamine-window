@@ -20,6 +20,7 @@ export default function RootLayout() {
   const [isReady, setIsReady] = useState(false);
   const [hasOnboarded, setHasOnboarded] = useState<boolean | null>(null);
 
+  // Read onboarding state on mount
   useEffect(() => {
     async function checkOnboarding() {
       try {
@@ -35,23 +36,30 @@ export default function RootLayout() {
   }, []);
 
   useEffect(() => {
-    if (!isReady || hasOnboarded === null) return;
+    if (!isReady) return;
 
-    const inTabsGroup = segments[0] === '(tabs)';
-    
-    if (hasOnboarded === false && inTabsGroup) {
-      router.replace('/onboarding');
-    } else if (hasOnboarded === true && segments[0] === 'onboarding') {
-      router.replace('/(tabs)');
-    }
+    async function navigate() {
+      // Always re-read from storage so we pick up changes made in onboarding.tsx
+      let onboarded = hasOnboarded;
+      try {
+        const stored = await AsyncStorage.getItem('@has_onboarded');
+        onboarded = stored === 'true';
+        if (onboarded !== hasOnboarded) setHasOnboarded(onboarded);
+      } catch {}
 
-    // Hide splash screen once we know the route
-    const hideSplash = async () => {
+      const inTabsGroup = segments[0] === '(tabs)';
+      const inOnboarding = segments[0] === 'onboarding';
+
+      if (!onboarded && inTabsGroup) {
+        router.replace('/onboarding');
+      } else if (onboarded && inOnboarding) {
+        router.replace('/(tabs)');
+      }
+
       await SplashScreen.hideAsync();
-    };
-    hideSplash();
-
-  }, [isReady, hasOnboarded, segments]);
+    }
+    navigate();
+  }, [isReady, segments]);
 
   if (!isReady) {
     return null;
